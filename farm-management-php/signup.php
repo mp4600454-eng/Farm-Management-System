@@ -16,11 +16,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errorMessage = "Please fill in all fields.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errorMessage = "Please enter a valid email address.";
+    } elseif (strlen($password) < 8) {
+        $errorMessage = "Password must be at least 8 characters long.";
     } elseif (!in_array($role, ["farmer", "customer"], true)) {
         $errorMessage = "Please select a valid account type.";
     } else {
 
-        $check = $conn->prepare("SELECT id FROM `user` WHERE email = ? LIMIT 1");
+        $check = $conn->prepare(
+            "SELECT id FROM `user` WHERE email = ? LIMIT 1"
+        );
+
         $check->bind_param("s", $email);
         $check->execute();
         $result = $check->get_result();
@@ -32,10 +37,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
             $insert = $conn->prepare(
-                "INSERT INTO `user` (username, email, password, role) VALUES (?, ?, ?, ?)"
+                "INSERT INTO `user` (username, email, password, role)
+                 VALUES (?, ?, ?, ?)"
             );
 
-            $insert->bind_param("ssss", $username, $email, $hashedPassword, $role);
+            $insert->bind_param(
+                "ssss",
+                $username,
+                $email,
+                $hashedPassword,
+                $role
+            );
 
             if ($insert->execute()) {
                 $successMessage = "Signup Success! Please Login.";
@@ -114,7 +126,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" class="form-control mb-2"
-                       name="password" id="password" required>
+                       name="password" id="password" minlength="8" required>
+                <small class="form-text text-muted">
+                    Password must contain at least 8 characters.
+                </small>
             </div>
 
             <div class="form-group">
@@ -157,4 +172,3 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 </body>
 </html>
-
