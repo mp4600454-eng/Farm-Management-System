@@ -56,3 +56,32 @@ A web-based Farm Management System developed using PHP and MySQL.
 
 ## Project Type
 B.Tech DBMS Mini Project
+
+## Project Structure
+
+```text
+Farm-Management-System/
++-- farm-management-php/
+    +-- assets/
+    ¦   +-- css/
+    ¦   +-- js/
+    ¦   +-- images/
+    ¦   +-- vendor/
+    +-- crops/
+    +-- database/
+    ¦   +-- schema.sql
+    +-- farmers/
+    +-- images/
+    ¦   +-- bg.jpg
+    +-- includes/
+    ¦   +-- db.example.php
+    +-- products/
+    +-- reports/
+    +-- index.php
+    +-- login.php
+    +-- signup.php
+    +-- register.php
+    +-- admin_dashboard.php
+    +-- farmer_dashboard.php
+    +-- customer_dashboard.php
+```
