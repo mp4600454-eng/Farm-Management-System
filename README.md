@@ -43,7 +43,7 @@ A web-based Farm Management System developed using PHP and MySQL.
 2. Copy the `farm-management-php` folder into `C:\xampp\htdocs`.
 3. Start Apache and MySQL from XAMPP.
 4. Create a MySQL database named `farmers`.
-5. Import farm-management-php/database/schema.sql using phpMyAdmin.
+5. Import `farm-management-php/database/schema.sql` using phpMyAdmin.
 6. Copy `farm-management-php/includes/db.example.php` to `farm-management-php/includes/db.php`.
 7. Update the database username and password in `farm-management-php/includes/db.php`.
 8. Open http://localhost/farm-management-php/ in your browser.
@@ -56,7 +56,3 @@ A web-based Farm Management System developed using PHP and MySQL.
 
 ## Project Type
 B.Tech DBMS Mini Project
-
-
-
-
