@@ -192,6 +192,23 @@ The application also contains supporting PHP content files and operations for ma
 - Login uses prepared statements for the user lookup.
 - Session IDs are regenerated after successful login.
 
+## Application Screenshots
+
+### Home Page
+![Home Page](screenshots/home.webp)
+
+### Sign Up Page
+![Sign Up Page](screenshots/signup.webp)
+
+### Farmer Dashboard
+![Farmer Dashboard](screenshots/farmer-dashboard.webp)
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customer-dashboard.webp)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.webp)
+
 ## Project Information
 
 **Project:** Farm Management System  
@@ -199,3 +216,4 @@ The application also contains supporting PHP content files and operations for ma
 **Backend:** PHP  
 **Database:** MySQL  
 **Development Environment:** XAMPP
+
