@@ -1,0 +1,28 @@
+
+# Database configuration - never upload real credentials
+farm-management-php/includes/db.php
+farm-management-php/includes/db.php.backup
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Database exports and backup archives
+*.sql
+*.zip
+
+!farm-management-php/database/
+!farm-management-php/database/schema.sql
